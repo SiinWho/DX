@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                    Int      @id @default(autoincrement())
+  fullName              String
+  email                 String   @unique
+  password              String
+  phoneNumber           String
+  university            String
+  paymentStatus         String   @default("not_paid")
+  emailConfirmed        Boolean  @default(false)  // New field for email confirmation
+  confirmationToken     String?  // Add this field for token storage
+  resetToken            String?  // New field for password reset token
+  resetTokenExpiration  DateTime? // New field for reset token expiration
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+
+
+model Admin {
+  id       Int    @id @default(autoincrement())
+  username String @unique
+  password String
+}
